@@ -1,0 +1,84 @@
+# Publishes a submission when a maintainer adds the approved label (only people with triage access
+# can). The test job runs the checks again with no permissions. The publish job may push, so it runs
+# no submitted code: it takes the code from the issue, checks its fingerprint against the test job's
+# result, and writes scripts/<id>.js and index.json.
+name: Publish a submission
+on:
+  issues:
+    types: [labeled]
+permissions: {}
+concurrency:
+  group: library-index
+  cancel-in-progress: false
+jobs:
+  test:
+    if: github.event.label.name == 'approved' && github.event.issue.state == 'open' && contains(github.event.issue.labels.*.name, 'publish')
+    runs-on: ubuntu-latest
+    permissions: {}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: openwickhq/OpenWick
+          ref: ${{ vars.OPENWICK_REF || 'main' }}
+          path: .app
+          sparse-checkout: public/lib
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - run: node tools/check.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: result
+          path: out/result.json
+          retention-days: 7
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: openwickhq/OpenWick
+          ref: ${{ vars.OPENWICK_REF || 'main' }}
+          path: .app
+          sparse-checkout: public/lib
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: result
+          path: out
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - run: node tools/publish.mjs
+      - name: Commit
+        if: hashFiles('out/published.json') != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.json scripts
+          git commit -F out/commit.txt
+          git push
+      - name: Comment, close or take off the label
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          if [ -f out/comment.md ]; then gh issue comment "$ISSUE" --body-file out/comment.md; fi
+          if [ -f out/published.json ] && [ "${{ job.status }}" = "success" ]; then
+            gh issue edit "$ISSUE" --add-label published
+            gh issue close "$ISSUE" --reason completed
+          else
+            gh issue edit "$ISSUE" --remove-label approved || true
+          fi

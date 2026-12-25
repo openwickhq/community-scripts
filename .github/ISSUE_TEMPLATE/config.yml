@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: OpenWick itself
+    url: https://github.com/openwickhq/OpenWick/issues
+    about: Questions and problems with the app go to its own repository.

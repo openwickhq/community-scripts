@@ -1,0 +1,46 @@
+name: Publish a script
+description: Share an indicator or strategy in OpenWick's community library. OpenWick's Script editor (Publish) fills this in for you.
+title: "Publish "
+labels: ["publish"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Scripts here run in OpenWick's sandbox: they get the chart's bars and their own inputs, and give back lines and markers. The format is in [custom-indicators.md](https://github.com/openwickhq/OpenWick/blob/main/docs/custom-indicators.md); community scripts are a single `export default` and can't use `import` (every helper is on `ta`).
+
+        After you submit, the checks run and comment here. A maintainer then reads the code and publishes it.
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: Shown in the library. It also gives the script its id; to update a script you published, use the same name.
+      placeholder: RSI divergence
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What it shows or trades, and how to read it.
+    validations:
+      required: true
+  - type: input
+    id: tags
+    attributes:
+      label: Tags
+      description: Up to 6, separated by commas.
+      placeholder: momentum, divergence
+  - type: textarea
+    id: code
+    attributes:
+      label: Code
+      render: javascript
+    validations:
+      required: true
+  - type: checkboxes
+    id: license
+    attributes:
+      label: License
+      options:
+        - label: I wrote this script or may share it, and I publish it under the MIT License.
+          required: true

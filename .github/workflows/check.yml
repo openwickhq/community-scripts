@@ -1,0 +1,73 @@
+# Checks a submission when it's opened or edited, and comments the result.
+# The test job runs the submitted code, so it gets no token permissions and no secrets. The report job
+# can write to issues but runs no submitted code; it reads the test job's result as untrusted text.
+# Nothing from the issue is put into a shell command: the tools read it from the event file.
+name: Check a submission
+on:
+  issues:
+    types: [opened, edited, reopened]
+permissions: {}
+concurrency:
+  group: check-${{ github.event.issue.number }}
+  cancel-in-progress: true
+jobs:
+  test:
+    if: github.event.issue.state == 'open' && contains(github.event.issue.labels.*.name, 'publish')
+    runs-on: ubuntu-latest
+    permissions: {}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: openwickhq/OpenWick
+          ref: ${{ vars.OPENWICK_REF || 'main' }}
+          path: .app
+          sparse-checkout: public/lib
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - run: node tools/check.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: result
+          path: out/result.json
+          retention-days: 7
+  report:
+    needs: test
+    if: always() && needs.test.result != 'skipped' && needs.test.result != 'cancelled'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: result
+          path: out
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - run: node tools/comment.mjs
+        env:
+          OW_ACTION: ${{ github.event.action }}
+      - name: Comment and label
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$ISSUE" --body-file out/comment.md
+          for l in $(cat out/labels.txt); do
+            case "$l" in
+              +*) gh issue edit "$ISSUE" --add-label "${l#+}" ;;
+              -*) gh issue edit "$ISSUE" --remove-label "${l#-}" || true ;;
+            esac
+          done

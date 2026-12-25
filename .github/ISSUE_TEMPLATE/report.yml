@@ -1,0 +1,31 @@
+name: Report a script
+description: A script that doesn't work, misleads, or doesn't belong in the library.
+title: "Report "
+labels: ["report"]
+body:
+  - type: input
+    id: script
+    attributes:
+      label: Script
+      description: Its id, as in the library's address (OpenWick fills this in).
+    validations:
+      required: true
+  - type: dropdown
+    id: reason
+    attributes:
+      label: Reason
+      options:
+        - It doesn't work or gives wrong values
+        - It's misleading
+        - It copies someone else's work
+        - It's spam or harmful
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What you saw, on which symbol and timeframe.
+    validations:
+      required: true
