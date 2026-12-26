@@ -37,6 +37,24 @@
    "likes": 0,
    "issue": 1,
    "lines": 43
+  },
+  {
+   "id": "nr7-and-inside-bars",
+   "name": "NR7 and inside bars",
+   "kind": "indicator",
+   "author": "Shawebit",
+   "version": 1,
+   "sha256": "ad836392f98067296a001f638fe4dc749b1f9b84f03185351d00ec4649332e40",
+   "description": "An orange dot marks NR7 bars (the narrowest high-to-low range of the last 7) and a grey square inside bars (high and low within the bar before). Both are quiet bars whose range is often watched for a breakout. Hidden signals for alerts: 1 on a marked bar, 0 otherwise.",
+   "tags": [
+    "price-action",
+    "breakout"
+   ],
+   "created": "2026-12-26",
+   "updated": "2026-12-26",
+   "likes": 0,
+   "issue": 3,
+   "lines": 28
   }
  ]
 }
