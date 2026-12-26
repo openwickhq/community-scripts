@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 permissions: {}
 concurrency:
-  group: library-index
+  group: likes
   cancel-in-progress: false
 jobs:
   likes:
@@ -29,4 +29,14 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -am "Update like counts"
-          git push
+          # A script may have been published meanwhile: count again on the latest main.
+          for try in 1 2 3 4 5; do
+            git push && exit 0
+            sleep $((try * 5))
+            git fetch origin main
+            git reset --hard origin/main
+            node tools/likes.mjs
+            if git diff --quiet index.json; then exit 0; fi
+            git commit -am "Update like counts"
+          done
+          exit 1

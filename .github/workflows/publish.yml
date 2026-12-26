@@ -7,8 +7,10 @@ on:
   issues:
     types: [labeled]
 permissions: {}
+# One group per issue: approving several at once runs them side by side (a shared group would keep only
+# one waiting and cancel the rest). The commit step below takes care of two runs pushing together.
 concurrency:
-  group: library-index
+  group: publish-${{ github.event.issue.number }}
   cancel-in-progress: false
 jobs:
   test:
@@ -67,7 +69,18 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.json scripts
           git commit -F out/commit.txt
-          git push
+          # Another publish (or the like count) may have pushed meanwhile: start again from the latest
+          # main and write this script into it. publish.mjs never runs submitted code.
+          for try in 1 2 3 4 5; do
+            git push && exit 0
+            sleep $((try * 5))
+            git fetch origin main
+            git reset --hard origin/main
+            node tools/publish.mjs
+            git add index.json scripts
+            git commit -F out/commit.txt
+          done
+          exit 1
       - name: Comment, close or take off the label
         if: always()
         env:
