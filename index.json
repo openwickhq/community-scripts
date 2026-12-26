@@ -1,1 +1,23 @@
-{ "scripts": [] }
+{
+ "scripts": [
+  {
+   "id": "bollinger-squeeze",
+   "name": "Bollinger squeeze",
+   "kind": "indicator",
+   "author": "Shawebit",
+   "version": 1,
+   "sha256": "1cfea35492f506132936339e049e3323c51a2b2770f7b3f47269f152a97fc572",
+   "description": "Small blue dots under the candles mark quiet stretches, when the Bollinger Bands sit inside the Keltner Channel; where they stop, the squeeze has ended. The histogram shows which way the pressure is: above zero and rising is upward, below zero and falling is downward. A squeeze that ends often comes before a bigger move.",
+   "tags": [
+    "volatility",
+    "momentum",
+    "breakout"
+   ],
+   "created": "2026-12-26",
+   "updated": "2026-12-26",
+   "likes": 0,
+   "issue": 1,
+   "lines": 43
+  }
+ ]
+}
