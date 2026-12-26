@@ -1,6 +1,25 @@
 {
  "scripts": [
   {
+   "id": "52-week-range",
+   "name": "52-week range",
+   "kind": "indicator",
+   "author": "Shawebit",
+   "version": 1,
+   "sha256": "c542ec0cd3989acb0a9adcd8292871f4e081215b5626f1958b5b012bdb778000",
+   "description": "Where the close sits between the past year's lowest low (0%) and highest high (100%). Near 100% means at or close to new highs, near 0% close to new lows. Counts trading days: 252 for stocks, set 365 for crypto. Meant for daily charts. The distance below the high is a hidden output for alerts.",
+   "tags": [
+    "range",
+    "highs",
+    "lows"
+   ],
+   "created": "2026-12-26",
+   "updated": "2026-12-26",
+   "likes": 0,
+   "issue": 2,
+   "lines": 22
+  },
+  {
    "id": "bollinger-squeeze",
    "name": "Bollinger squeeze",
    "kind": "indicator",
