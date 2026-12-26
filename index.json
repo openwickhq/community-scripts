@@ -39,6 +39,33 @@
    "lines": 43
   },
   {
+   "id": "donchian-breakout",
+   "name": "Donchian breakout",
+   "kind": "strategy",
+   "author": "Shawebit",
+   "version": 1,
+   "sha256": "5cfe1810a7d37e00d90316d2eb507104e6bd9cd28347a5f81a5f3a5fa3c468b9",
+   "description": "A long-only trend strategy: buys when the close goes above the highest high of the last 20 bars and sells when it goes below the lowest low of the last 10. Out of the market most of the time; many small losing trades and a few long winners. Draws both levels on the chart.",
+   "tags": [
+    "trend",
+    "breakout",
+    "long-only"
+   ],
+   "created": "2026-12-26",
+   "updated": "2026-12-26",
+   "likes": 0,
+   "issue": 4,
+   "lines": 37,
+   "stats": {
+    "data": "BTC daily 2018 to 2025",
+    "netPct": 1205.9,
+    "trades": 37,
+    "winPct": 45.95,
+    "maxDrawdownPct": 54.25,
+    "profitFactor": 1.75
+   }
+  },
+  {
    "id": "nr7-and-inside-bars",
    "name": "NR7 and inside bars",
    "kind": "indicator",
