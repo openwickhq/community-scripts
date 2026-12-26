@@ -82,6 +82,33 @@
    "likes": 0,
    "issue": 3,
    "lines": 28
+  },
+  {
+   "id": "rsi-2-pullback",
+   "name": "RSI(2) pullback",
+   "kind": "strategy",
+   "author": "Shawebit",
+   "version": 1,
+   "sha256": "0867b3e0a8fd4c184c8e6aca834cc35dbb4c8b2d78da2bd57d60b1a70d091fa0",
+   "description": "A long-only mean-reversion strategy: while the close is above its 200-bar average, buys when the 2-bar RSI falls below 10 and sells when the close gets back above its 5-bar average. Short, frequent trades, so set the fees to what you pay.",
+   "tags": [
+    "mean-reversion",
+    "rsi",
+    "long-only"
+   ],
+   "created": "2026-12-26",
+   "updated": "2026-12-26",
+   "likes": 0,
+   "issue": 5,
+   "lines": 38,
+   "stats": {
+    "data": "BTC daily 2018 to 2025",
+    "netPct": 49.54,
+    "trades": 67,
+    "winPct": 71.64,
+    "maxDrawdownPct": 34.16,
+    "profitFactor": 1.43
+   }
   }
  ]
 }
